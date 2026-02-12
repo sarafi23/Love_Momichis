@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi San Valentín 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #ff8cc8, #ff6b6b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Corazones animados */
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #ff1744;
+            transform: rotate(45deg);
+            animation: float 6s linear;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: var(--size, 100%);
+            height: var(--size, 100%);
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: calc(var(--pseudo-offset, 10px) * -1);
+            left: 0;
+        }
+
+        .heart::after {
+            left: calc(var(--pseudo-offset, 10px) * -1);
+            top: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(45deg) scale(0);
+                opacity: 0;
+            }
+
+            20% {
+                transform: translateY(-20px) rotate(45deg) scale(1);
+                opacity: 1;
+            }
+
+            80% {
+                transform: translateY(-30px) rotate(45deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-50px) rotate(45deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Latido del texto principal */
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.1);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.05);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        .heartbeat {
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        /* Pétalos de rosa cayendo */
+        .petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #ff6b9d, #d6336c);
+            border-radius: 0 70% 0 70%;
+            transform: rotate(45deg);
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall 5s linear;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(45deg) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(45deg) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Fuegos artificiales */
+        .firework {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes explodeX {
+            0% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(var(--distance));
+                opacity: 0;
+            }
+        }
+
+        @keyframes explodeY {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(var(--distance));
+                opacity: 0;
+            }
+        }
+
+        .spark {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 101;
+        }
+
+        /* Contenedor principal */
+        .container {
+            text-align: center;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe0e8 50%, #fff0f5 100%);
+            padding: 45px;
+            border-radius: 20px;
+            z-index: 10;
+            max-width: 700px;
+            animation: fadeIn 1s ease-in;
+            position: relative;
+            border: 8px solid #d6336c;
+            box-shadow: 
+                0 0 30px rgba(214, 51, 108, 0.4),
+                inset 0 0 20px rgba(214, 51, 108, 0.1),
+                0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        .container.celebrate {
+            animation: containerGlow 0.5s ease-out;
+        }
+
+        @keyframes containerGlow {
+            0% {
+                box-shadow: 
+                    0 0 30px rgba(255, 107, 157, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.8),
+                    0 10px 40px rgba(0, 0, 0, 0.15);
+            }
+            50% {
+                box-shadow: 
+                    0 0 60px rgba(255, 107, 157, 0.8),
+                    inset 0 0 30px rgba(255, 255, 255, 0.9),
+                    0 10px 60px rgba(255, 23, 68, 0.4);
+            }
+            100% {
+                box-shadow: 
+                    0 0 30px rgba(255, 107, 157, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.8),
+                    0 10px 40px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Partículas sparkle alrededor del botón Sí */
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 0;
+                transform: scale(0) translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) translateY(-10px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) translateY(-20px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #d63447;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff1744, #ff6b6b);
+            color: white;
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), 0 0 10px rgba(255, 23, 68, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), 0 0 25px rgba(255, 23, 68, 0.6);
+            }
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 23, 68, 0.5);
+        }
+
+        .btn-no {
+            background: #9e9e9e;
+            color: white;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: #757575;
+        }
+
+        /* Galería de gatos */
+        .cat-gallery {
+            display: none;
+            animation: slideIn 1s ease-in;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cat-gallery.show {
+            display: block;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 22px 0;
+        }
+
+        .cat-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .cat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .cat-item img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .love-message {
+            font-size: 1.4em;
+            color: #d63447;
+            margin: 22px 0;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Controles de música */
+        .music-controls {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 23, 68, 0.1);
+            border-radius: 10px;
+        }
+
+        .play-btn {
+            background: #ff1744;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: #d63447;
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+                max-width: 500px;
+                border: 4px solid transparent;
+            }
+
+            .question {
+                font-size: 1.5em;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+
+            .cat-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .love-message {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Corazones animados -->
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <!-- Pregunta inicial -->
+        <div id="question-section">
+            <div class="cat-header">
+                <img src="images/header-gato.jpg" alt="Gatito romántico"
+                    style="border-radius: 15px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 220px; height: 150px; object-fit: cover;">
+            </div>
+            <h1 class="question heartbeat">Oye mi momesita ¿quieres ser mi valentine?</h1>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="sayYes()">Sí 💕</button>
+                <button class="btn btn-no" onmouseover="moveNo(this)" onclick="sayNo()">No 😔</button>
+            </div>
+        </div>
+
+        <!-- Galería de gatos -->
+        <div id="cat-gallery" class="cat-gallery">
+            <h2 class="love-message">¡Sabía que ibas a decir que sí! 💕</h2>
+            <div class="cat-grid">
+                <div class="cat-item">
+                    <img src="images/gato1.gif" alt="Gatito enamorado 1">
+                </div>
+                <div class="cat-item">
+                    <img src="images/gato2.gif" alt="Gatito enamorado 2">
+                </div>
+                <div class="cat-item">
+                    <img src="images/gato3.gif" alt="Gatito enamorado 3">
+                </div>
+                <div class="cat-item">
+                    <img src="images/gato4.gif" alt="Gatito enamorado 4">
+                </div>
+            </div>
+            <div class="love-message">
+                Te espero el 14 mi valentine 🌹💐
+            </div>
+            <audio id="love-music" loop autoplay>
+                <source src="lovefool.mp3" type="audio/mpeg">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones animados
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            
+            // Posición aleatoria en toda la pantalla
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+
+            // Tamaños variados con brillo
+            const size = Math.random() * 20 + 10;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+
+            // Actualizar también los pseudoelementos
+            heart.style.setProperty('--size', size + 'px');
+            
+            // Ajustar posición de pseudoelementos según tamaño
+            const pseudoSize = size / 2;
+            heart.style.setProperty('--pseudo-offset', pseudoSize + 'px');
+
+            // Colores con efecto brillante
+            const colors = ['#ff1744', '#ff6b6b', '#ff8cc8', '#ff4757', '#ff9ff3', '#ffb3d9'];
+            heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 23, 68, 0.4)';
+            heart.style.filter = 'brightness(1.2)';
+
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Crear más corazones para un fondo más denso
+        setInterval(createHeart, 200);
+
+        // Crear corazones iniciales
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => createHeart(), i * 200);
+        }
+
+        // Pétalos de rosa cayendo
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            petal.style.width = (Math.random() * 10 + 15) + 'px';
+            petal.style.height = petal.style.width;
+
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 7000);
+        }
+
+        // Iniciar pétalos cayendo
+        setInterval(createPetal, 400);
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createPetal, i * 400);
+        }
+
+        // Crear sparkle cerca del botón Sí
+        function createSparkle() {
+            const btnYes = document.querySelector('.btn-yes');
+            if (!btnYes) return;
+
+            const rect = btnYes.getBoundingClientRect();
+            const sparkle = document.createElement('div');
+            sparkle.style.cssText = `
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                background: #ffd700;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 100;
+                left: ${rect.left + Math.random() * rect.width}px;
+                top: ${rect.top + Math.random() * rect.height}px;
+                animation: sparkleFloat 1s ease-out forwards;
+                box-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b6b;
+            `;
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Crear sparkles alrededor del botón Sí periódicamente
+        setInterval(createSparkle, 300);
+
+        // Fuegos artificiales - Mejorados
+        function createFirework(x, y) {
+            const colors = ['#ff1744', '#ff6b6b', '#ff8cc8', '#ff4757', '#ff9ff3', '#ffd700', '#fff', '#ff1493', '#db2777'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const particleCount = 60;
+            const distance = 200;
+
+            for (let i = 0; i < particleCount; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.background = color;
+                spark.style.boxShadow = `0 0 15px ${color}, 0 0 30px ${color}, 0 0 45px ${color}`;
+                spark.style.width = (Math.random() * 4 + 3) + 'px';
+                spark.style.height = spark.style.width;
+
+                const angle = (i / particleCount) * 360;
+                const rad = angle * (Math.PI / 180);
+                const dist = Math.random() * distance + 80;
+
+                spark.style.setProperty('--distance', dist + 'px');
+                spark.style.animation = `explodeX var(--distance) ease-out forwards, explodeY var(--distance) ease-out forwards`;
+                spark.style.animationDuration = '1.2s';
+                spark.style.transform = `translate(${Math.cos(rad) * dist}px, ${Math.sin(rad) * dist}px)`;
+
+                document.body.appendChild(spark);
+
+                setTimeout(() => {
+                    spark.remove();
+                }, 1200);
+            }
+
+            // Anillo de fuego central
+            const ring = document.createElement('div');
+            ring.style.cssText = `
+                position: fixed;
+                left: ${x}px;
+                top: ${y}px;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                border: 3px solid ${color};
+                box-shadow: 0 0 20px ${color}, 0 0 40px ${color};
+                pointer-events: none;
+                z-index: 100;
+                animation: explode 0.8s ease-out forwards;
+            `;
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 800);
+        }
+
+        function launchFireworks() {
+            const container = document.querySelector('.container');
+            const rect = container.getBoundingClientRect();
+            const padding = 100;
+
+            // Lanzar 8 rounds de fuegos artificiales ALREDEDOR del contenedor
+            for (let round = 0; round < 8; round++) {
+                setTimeout(() => {
+                    // 5 explosiones por round alrededor del contenedor
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => {
+                            // Elegir posición alrededor del contenedor
+                            const side = Math.floor(Math.random() * 4);
+                            let x, y;
+                            
+                            switch(side) {
+                                case 0: // Arriba
+                                    x = rect.left + Math.random() * rect.width;
+                                    y = rect.top - Math.random() * padding;
+                                    break;
+                                case 1: // Derecha
+                                    x = rect.right + Math.random() * padding;
+                                    y = rect.top + Math.random() * rect.height;
+                                    break;
+                                case 2: // Abajo
+                                    x = rect.left + Math.random() * rect.width;
+                                    y = rect.bottom + Math.random() * padding;
+                                    break;
+                                case 3: // Izquierda
+                                    x = rect.left - Math.random() * padding;
+                                    y = rect.top + Math.random() * rect.height;
+                                    break;
+                            }
+                            
+                            createFirework(x, y);
+                        }, i * 150);
+                    }
+                }, round * 400);
+            }
+        }
+
+        // Botón Sí
+        function sayYes() {
+            document.querySelector('.container').classList.add('celebrate');
+            document.getElementById('question-section').style.display = 'none';
+            document.getElementById('cat-gallery').classList.add('show');
+
+            // Lanzar fuegos artificiales
+            launchFireworks();
+
+            // Crear explosión de corazones extra
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createHeart(), i * 50);
+            }
+
+            // Más pétalos cayendo
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createPetal(), i * 200);
+            }
+        }
+
+        // Botón No - mueve el botón
+        function moveNo(button) {
+            const container = document.querySelector('.container');
+            const rect = container.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+
+            // Calcular posiciones aleatorias dentro del contenedor
+            const maxX = rect.width - buttonRect.width - 20;
+            const maxY = rect.height - buttonRect.height - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            button.style.position = 'absolute';
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+        }
+
+        // Si hace clic en No por accidente
+        function sayNo() {
+            alert('¿En serio? 😢 Piénsalo bien...');
+        }
+
+        // Preparar audio cuando la página carga
+        window.addEventListener('load', () => {
+            const audio = document.getElementById('love-music');
+            audio.volume = 0.3;
+            
+            // Intentar reproducir música automáticamente
+            audio.play().then(() => {
+                console.log('Música reproduciendo automáticamente 💕');
+            }).catch(e => {
+                console.log('Para autoplay, el usuario debe interactuar primero con la página');
+                // Crear listener para reproducir después de primer clic
+                document.addEventListener('click', () => {
+                    audio.play();
+                }, { once: true });
+            });
+        });
+    </script>
+</body>
+
+</html>
